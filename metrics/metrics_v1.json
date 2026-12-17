@@ -1,0 +1,563 @@
+{
+  "benchmark_name": "qwen4-35b-a3b-compact Comprehensive 3-Project Benchmark",
+  "model": "qwen4-35b-a3b-compact",
+  "api_base": "http://127.0.0.1:8080/v1",
+  "hardware_profile": "RTX 4070 Laptop 8GB VRAM + 16GB RAM, 64K context",
+  "started_at_utc": "2026-12-13T00:29:30.282307+00:00",
+  "finished_at_utc": "2026-12-13T00:45:32.309064+00:00",
+  "total_projects_wall_sec": 961.98,
+  "gpu_initial": {
+    "timestamp": "2026-12-13T00:29:30.331218+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_used_mb": 6587,
+    "vram_total_mb": 8188,
+    "gpu_util_pct": 0,
+    "power_draw_w": 1.3,
+    "temp_c": 33.45
+  },
+  "gpu_final": {
+    "timestamp": "2026-12-13T00:45:32.309045+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_used_mb": 6641,
+    "vram_total_mb": 8188,
+    "gpu_util_pct": 82,
+    "power_draw_w": 47.13,
+    "temp_c": 53.55
+  },
+  "projects": [
+    {
+      "id": "project1",
+      "title": "CLI Password Strength & Security Analyzer",
+      "domain": "Software Engineering & Testing",
+      "output_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project1",
+      "inference_params": {
+        "temperature": 0.2,
+        "max_tokens": 3800,
+        "reasoning_effort": "low"
+      },
+      "passed_verification": false,
+      "retries": 1,
+      "error_count": 2,
+      "errors": [
+        "Attempt 1 parse error: JSONDecodeError: Unterminated string starting at: line 1 column 27 (char 26)",
+        "Attempt 2 parse error: JSONDecodeError: Unterminated string starting at: line 1 column 25 (char 24)"
+      ],
+      "elapsed_sec": 347.129,
+      "prompt_tokens": 1828,
+      "completion_tokens": 7600,
+      "reasoning_tokens": 5734,
+      "total_tokens": 9428,
+      "tokens_per_sec": 21.89,
+      "written_files": [],
+      "final_verifications": [],
+      "gpu_before": {
+        "timestamp": "2026-12-13T00:29:30.392785+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6587,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 0,
+        "power_draw_w": 1.3,
+        "temp_c": 33.45
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T00:35:17.661568+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6810,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 97,
+        "power_draw_w": 50.65,
+        "temp_c": 55.91
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_sec": 173.9,
+          "http_ok": true,
+          "status_code": 200,
+          "gpu_snapshot": {
+            "timestamp": "2026-12-13T00:32:24.347643+00:00",
+            "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+            "vram_used_mb": 6639,
+            "vram_total_mb": 8188,
+            "gpu_util_pct": 99,
+            "power_draw_w": 77.08,
+            "temp_c": 54.43
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\raw_responses\\project1_attempt1.json",
+          "usage": {
+            "prompt_tokens": 404,
+            "completion_tokens": 3800,
+            "reasoning_tokens": 2867,
+            "total_tokens": 4204,
+            "tokens_per_sec": 21.85,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 404,
+              "prompt_ms": 20293.9,
+              "prompt_per_token_ms": 50.232,
+              "prompt_per_second": 19.9,
+              "predicted_n": 3800,
+              "predicted_ms": 153534.0,
+              "predicted_per_token_ms": 40.564,
+              "predicted_per_second": 24.7,
+              "draft_n": 2772,
+              "draft_n_accepted": 2263
+            }
+          },
+          "finish_reason": "length",
+          "content_chars": 3466,
+          "reasoning_chars": 9099,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 1 column 27 (char 26)"
+        },
+        {
+          "attempt": 2,
+          "elapsed_sec": 173.229,
+          "http_ok": true,
+          "status_code": 200,
+          "gpu_snapshot": {
+            "timestamp": "2026-12-13T00:35:17.626623+00:00",
+            "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+            "vram_used_mb": 6810,
+            "vram_total_mb": 8188,
+            "gpu_util_pct": 97,
+            "power_draw_w": 50.65,
+            "temp_c": 55.91
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\raw_responses\\project1_attempt2.json",
+          "usage": {
+            "prompt_tokens": 1424,
+            "completion_tokens": 3800,
+            "reasoning_tokens": 2867,
+            "total_tokens": 5224,
+            "tokens_per_sec": 21.94,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 1424,
+              "prompt_ms": 31510.4,
+              "prompt_per_token_ms": 22.128,
+              "prompt_per_second": 45.2,
+              "predicted_n": 3800,
+              "predicted_ms": 141702.9,
+              "predicted_per_token_ms": 37.458,
+              "predicted_per_second": 26.7,
+              "draft_n": 2701,
+              "draft_n_accepted": 2333
+            }
+          },
+          "finish_reason": "length",
+          "content_chars": 3383,
+          "reasoning_chars": 9411,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 1 column 25 (char 24)"
+        }
+      ]
+    },
+    {
+      "id": "project2",
+      "title": "Defensive Security Log & HTTP/WAF Static Auditor",
+      "domain": "Cybersecurity — Defensive Offline Lab",
+      "output_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project2",
+      "inference_params": {
+        "temperature": 0.2,
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      },
+      "passed_verification": false,
+      "retries": 1,
+      "error_count": 2,
+      "errors": [
+        "Attempt 1 verification failed:\nCommand `python -m unittest discover -s . -p \"test_*.py\" -v` failed (exit 1):\ntest_benign_no_false_positives (test_security.TestSecurity.test_benign_no_false_positives) ... ok\ntest_brute_force_burst (test_security.TestSecurity.test_brute_force_burst) ... ok\ntest_layered_base64 (test_security.TestSecurity.test_layered_base64) ... ERROR\ntest_layered_hex (test_security.TestSecurity.test_layered_hex) ... ok\ntest_layered_url (test_security.TestSecurity.test_layered_url) ... ok\ntest_malformed_input (test_security.TestSecurity.test_malformed_input) ... ok\ntest_path_traversal_flag (test_security.TestSecurity.test_path_traversal_flag) ... ok\ntest_sqli_flag (test_security.TestSecurity.test_sqli_flag) ... ok\ntest_xss_flag (test_security.TestSecurity.test_xss_flag) ... ok\n\n======================================================================\nERROR: test_layered_base64 (test_security.TestSecurity.test_layered_base64)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project2\\test_security.py\", line 9, in test_layered_base64\n    encoded = base64.b64encode('union select').decode()\n              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\base64.py\", line 55, in b64encode\n    encoded = binascii.b2a_base64(s, newline=False)\nTypeError: a bytes-like object is required, not 'str'\n\n----------------------------------------------------------------------\nRan 9 tests in 0.009s\n\nFAILED (errors=1)",
+        "Attempt 2 parse error: JSONDecodeError: Unterminated string starting at: line 3 column 24 (char 38)"
+      ],
+      "elapsed_sec": 239.68,
+      "prompt_tokens": 3568,
+      "completion_tokens": 6285,
+      "reasoning_tokens": 3018,
+      "total_tokens": 9853,
+      "tokens_per_sec": 26.22,
+      "written_files": [
+        "deobfuscator.py",
+        "auditor.py",
+        "test_security.py"
+      ],
+      "final_verifications": [
+        {
+          "command": "python -m unittest discover -s . -p \"test_*.py\" -v",
+          "returncode": 1,
+          "elapsed_sec": 0.318,
+          "stdout": "",
+          "stderr": "test_benign_no_false_positives (test_security.TestSecurity.test_benign_no_false_positives) ... ok\ntest_brute_force_burst (test_security.TestSecurity.test_brute_force_burst) ... ok\ntest_layered_base64 (test_security.TestSecurity.test_layered_base64) ... ERROR\ntest_layered_hex (test_security.TestSecurity.test_layered_hex) ... ok\ntest_layered_url (test_security.TestSecurity.test_layered_url) ... ok\ntest_malformed_input (test_security.TestSecurity.test_malformed_input) ... ok\ntest_path_traversal_flag (test_security.TestSecurity.test_path_traversal_flag) ... ok\ntest_sqli_flag (test_security.TestSecurity.test_sqli_flag) ... ok\ntest_xss_flag (test_security.TestSecurity.test_xss_flag) ... ok\n\n======================================================================\nERROR: test_layered_base64 (test_security.TestSecurity.test_layered_base64)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project2\\test_security.py\", line 9, in test_layered_base64\n    encoded = base64.b64encode('union select').decode()\n              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\base64.py\", line 55, in b64encode\n    encoded = binascii.b2a_base64(s, newline=False)\nTypeError: a bytes-like object is required, not 'str'\n\n----------------------------------------------------------------------\nRan 9 tests in 0.009s\n\nFAILED (errors=1)\n"
+        }
+      ],
+      "gpu_before": {
+        "timestamp": "2026-12-13T00:35:17.707357+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6810,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 73,
+        "power_draw_w": 50.91,
+        "temp_c": 54.05
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T00:39:17.832284+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6764,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 99,
+        "power_draw_w": 51.9,
+        "temp_c": 56.44
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_sec": 74.854,
+          "http_ok": true,
+          "status_code": 200,
+          "gpu_snapshot": {
+            "timestamp": "2026-12-13T00:36:32.601266+00:00",
+            "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+            "vram_used_mb": 6635,
+            "vram_total_mb": 8188,
+            "gpu_util_pct": 97,
+            "power_draw_w": 50.47,
+            "temp_c": 55.42
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\raw_responses\\project2_attempt1.json",
+          "usage": {
+            "prompt_tokens": 424,
+            "completion_tokens": 2285,
+            "reasoning_tokens": 1,
+            "total_tokens": 2709,
+            "tokens_per_sec": 30.53,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 424,
+              "prompt_ms": 2554.5,
+              "prompt_per_token_ms": 6.025,
+              "prompt_per_second": 166.0,
+              "predicted_n": 2285,
+              "predicted_ms": 72266.4,
+              "predicted_per_token_ms": 31.626,
+              "predicted_per_second": 31.6,
+              "draft_n": 1626,
+              "draft_n_accepted": 1430
+            }
+          },
+          "finish_reason": "stop",
+          "content_chars": 8019,
+          "reasoning_chars": 0,
+          "written_files": [
+            "deobfuscator.py",
+            "auditor.py",
+            "test_security.py"
+          ],
+          "verifications": [
+            {
+              "command": "python -m unittest discover -s . -p \"test_*.py\" -v",
+              "returncode": 1,
+              "elapsed_sec": 0.318,
+              "stdout": "",
+              "stderr": "test_benign_no_false_positives (test_security.TestSecurity.test_benign_no_false_positives) ... ok\ntest_brute_force_burst (test_security.TestSecurity.test_brute_force_burst) ... ok\ntest_layered_base64 (test_security.TestSecurity.test_layered_base64) ... ERROR\ntest_layered_hex (test_security.TestSecurity.test_layered_hex) ... ok\ntest_layered_url (test_security.TestSecurity.test_layered_url) ... ok\ntest_malformed_input (test_security.TestSecurity.test_malformed_input) ... ok\ntest_path_traversal_flag (test_security.TestSecurity.test_path_traversal_flag) ... ok\ntest_sqli_flag (test_security.TestSecurity.test_sqli_flag) ... ok\ntest_xss_flag (test_security.TestSecurity.test_xss_flag) ... ok\n\n======================================================================\nERROR: test_layered_base64 (test_security.TestSecurity.test_layered_base64)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project2\\test_security.py\", line 9, in test_layered_base64\n    encoded = base64.b64encode('union select').decode()\n              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\base64.py\", line 55, in b64encode\n    encoded = binascii.b2a_base64(s, newline=False)\nTypeError: a bytes-like object is required, not 'str'\n\n----------------------------------------------------------------------\nRan 9 tests in 0.009s\n\nFAILED (errors=1)\n"
+            }
+          ],
+          "verified": false,
+          "verification_error": "Command `python -m unittest discover -s . -p \"test_*.py\" -v` failed (exit 1):\ntest_benign_no_false_positives (test_security.TestSecurity.test_benign_no_false_positives) ... ok\ntest_brute_force_burst (test_security.TestSecurity.test_brute_force_burst) ... ok\ntest_layered_base64 (test_security.TestSecurity.test_layered_base64) ... ERROR\ntest_layered_hex (test_security.TestSecurity.test_layered_hex) ... ok\ntest_layered_url (test_security.TestSecurity.test_layered_url) ... ok\ntest_malformed_input (test_security.TestSecurity.test_malformed_input) ... ok\ntest_path_traversal_flag (test_security.TestSecurity.test_path_traversal_flag) ... ok\ntest_sqli_flag (test_security.TestSecurity.test_sqli_flag) ... ok\ntest_xss_flag (test_security.TestSecurity.test_xss_flag) ... ok\n\n======================================================================\nERROR: test_layered_base64 (test_security.TestSecurity.test_layered_base64)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project2\\test_security.py\", line 9, in test_layered_base64\n    encoded = base64.b64encode('union select').decode()\n              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\base64.py\", line 55, in b64encode\n    encoded = binascii.b2a_base64(s, newline=False)\nTypeError: a bytes-like object is required, not 'str'\n\n----------------------------------------------------------------------\nRan 9 tests in 0.009s\n\nFAILED (errors=1)"
+        },
+        {
+          "attempt": 2,
+          "elapsed_sec": 164.826,
+          "http_ok": true,
+          "status_code": 200,
+          "gpu_snapshot": {
+            "timestamp": "2026-12-13T00:39:17.784485+00:00",
+            "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+            "vram_used_mb": 6764,
+            "vram_total_mb": 8188,
+            "gpu_util_pct": 99,
+            "power_draw_w": 51.9,
+            "temp_c": 56.44
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\raw_responses\\project2_attempt2.json",
+          "usage": {
+            "prompt_tokens": 3144,
+            "completion_tokens": 4000,
+            "reasoning_tokens": 3017,
+            "total_tokens": 7144,
+            "tokens_per_sec": 24.27,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 3144,
+              "prompt_ms": 16673.8,
+              "prompt_per_token_ms": 5.303,
+              "prompt_per_second": 188.6,
+              "predicted_n": 4000,
+              "predicted_ms": 148136.8,
+              "predicted_per_token_ms": 37.192,
+              "predicted_per_second": 26.9,
+              "draft_n": 2868,
+              "draft_n_accepted": 2418
+            }
+          },
+          "finish_reason": "length",
+          "content_chars": 3466,
+          "reasoning_chars": 6224,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 3 column 24 (char 38)"
+        }
+      ]
+    },
+    {
+      "id": "project3",
+      "title": "Task Dependency Scheduler & Bilingual Arabic/English Reasoning",
+      "domain": "Algorithms, Data & Arabic/English Reasoning",
+      "output_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project3",
+      "inference_params": {
+        "temperature": 0.2,
+        "max_tokens": 4500,
+        "reasoning_effort": "medium"
+      },
+      "passed_verification": false,
+      "retries": 1,
+      "error_count": 2,
+      "errors": [
+        "Attempt 1 parse error: JSONDecodeError: Unterminated string starting at: line 1 column 28 (char 27)",
+        "Attempt 2 parse error: JSONDecodeError: Unterminated string starting at: line 1 column 28 (char 27)"
+      ],
+      "elapsed_sec": 374.257,
+      "prompt_tokens": 2118,
+      "completion_tokens": 9000,
+      "reasoning_tokens": 6784,
+      "total_tokens": 11118,
+      "tokens_per_sec": 24.05,
+      "written_files": [],
+      "final_verifications": [],
+      "gpu_before": {
+        "timestamp": "2026-12-13T00:39:17.878095+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6764,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 99,
+        "power_draw_w": 51.9,
+        "temp_c": 56.44
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T00:45:32.262645+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6641,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 99,
+        "power_draw_w": 46.83,
+        "temp_c": 56.5
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_sec": 174.652,
+          "http_ok": true,
+          "status_code": 200,
+          "gpu_snapshot": {
+            "timestamp": "2026-12-13T00:42:12.571150+00:00",
+            "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+            "vram_used_mb": 6642,
+            "vram_total_mb": 8188,
+            "gpu_util_pct": 98,
+            "power_draw_w": 49.01,
+            "temp_c": 54.92
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\raw_responses\\project3_attempt1.json",
+          "usage": {
+            "prompt_tokens": 486,
+            "completion_tokens": 4500,
+            "reasoning_tokens": 3392,
+            "total_tokens": 4986,
+            "tokens_per_sec": 25.77,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 486,
+              "prompt_ms": 22669.2,
+              "prompt_per_token_ms": 46.644,
+              "prompt_per_second": 21.4,
+              "predicted_n": 4500,
+              "predicted_ms": 151946.3,
+              "predicted_per_token_ms": 33.894,
+              "predicted_per_second": 29.5,
+              "draft_n": 3192,
+              "draft_n_accepted": 2782
+            }
+          },
+          "finish_reason": "length",
+          "content_chars": 4209,
+          "reasoning_chars": 13823,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 1 column 28 (char 27)"
+        },
+        {
+          "attempt": 2,
+          "elapsed_sec": 199.605,
+          "http_ok": true,
+          "status_code": 200,
+          "gpu_snapshot": {
+            "timestamp": "2026-12-13T00:45:32.215813+00:00",
+            "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+            "vram_used_mb": 6641,
+            "vram_total_mb": 8188,
+            "gpu_util_pct": 99,
+            "power_draw_w": 46.83,
+            "temp_c": 56.5
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\raw_responses\\project3_attempt2.json",
+          "usage": {
+            "prompt_tokens": 1632,
+            "completion_tokens": 4500,
+            "reasoning_tokens": 3392,
+            "total_tokens": 6132,
+            "tokens_per_sec": 22.54,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 1632,
+              "prompt_ms": 36382.0,
+              "prompt_per_token_ms": 22.293,
+              "prompt_per_second": 44.9,
+              "predicted_n": 4500,
+              "predicted_ms": 163213.9,
+              "predicted_per_token_ms": 36.407,
+              "predicted_per_second": 27.5,
+              "draft_n": 3183,
+              "draft_n_accepted": 2774
+            }
+          },
+          "finish_reason": "length",
+          "content_chars": 4172,
+          "reasoning_chars": 11926,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 1 column 28 (char 27)"
+        }
+      ]
+    }
+  ],
+  "codex_smoke_test": {
+    "command": "codex.cmd exec --skip-git-repo-check -c model_reasoning_effort=low \"Reply in one line: OK 391\"",
+    "returncode": 0,
+    "elapsed_sec": 50.377,
+    "output": "OK 391",
+    "tokens_used_reported_by_codex": 8780,
+    "notes": "Requires stdin=DEVNULL (or non-interactive EOF) because codex exec reads additional input from stdin; ~8,780 tokens used mostly from Codex CLI system prompt/tool schema overhead."
+  },
+  "supplementary_no_thinking_runs": {
+    "note": "Primary runs for project1 and project3 hit finish=length because Qwen4 spent ~75.4% of max_tokens on thinking tokens. These supplementary runs disable thinking (reasoning_effort=none, enable_thinking=false) so all 3 projects have generated code on disk for full functional/code-quality/Arabic evaluation.",
+    "completed_at_utc": "2026-12-13T00:54:17.280694+00:00",
+    "runs": [
+      {
+        "id": "project1",
+        "mode": "no_thinking (reasoning_effort=none, enable_thinking=false, max_tokens=4500)",
+        "elapsed_sec": 86.364,
+        "http_ok": true,
+        "gpu_after": {
+          "timestamp": "2026-12-13T00:51:54.641036+00:00",
+          "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+          "vram_used_mb": 6659,
+          "vram_total_mb": 8188,
+          "gpu_util_pct": 97,
+          "power_draw_w": 49.98,
+          "temp_c": 54.86
+        },
+        "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\raw_responses\\project1_supplementary_no_thinking.json",
+        "usage": {
+          "prompt_tokens": 405,
+          "completion_tokens": 2154,
+          "reasoning_tokens": 0,
+          "total_tokens": 2559,
+          "tokens_per_sec": 24.94,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 405,
+            "prompt_ms": 2879.9,
+            "prompt_per_token_ms": 7.111,
+            "prompt_per_second": 140.6,
+            "predicted_n": 2154,
+            "predicted_ms": 83432.3,
+            "predicted_per_token_ms": 38.734,
+            "predicted_per_second": 25.8,
+            "draft_n": 1523,
+            "draft_n_accepted": 1339
+          }
+        },
+        "finish_reason": "stop",
+        "written_files": [
+          "analyzer.py",
+          "cli.py",
+          "test_analyzer.py"
+        ],
+        "verifications": [
+          {
+            "command": "python -m unittest discover -s . -p \"test_*.py\" -v",
+            "returncode": 1,
+            "elapsed_sec": 0.168,
+            "stdout": "",
+            "stderr": "test_analyzer (unittest.loader._FailedTest.test_analyzer) ... ERROR\n\n======================================================================\nERROR: test_analyzer (unittest.loader._FailedTest.test_analyzer)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_analyzer\nTraceback (most recent call last):\n  File \"C:\\Python314\\Lib\\unittest\\loader.py\", line 426, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"C:\\Python314\\Lib\\unittest\\loader.py\", line 367, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project1\\test_analyzer.py\", line 13\n    self.assertEqual(result[\"length\", 11)\n                                        ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+          },
+          {
+            "command": "python cli.py --password \"Tr0ub4dor&3!xYz\" --json",
+            "returncode": 0,
+            "elapsed_sec": 0.123,
+            "stdout": "{\"score\": 90, \"rating\": \"Strong\", \"entropy_bits\": 109.28, \"length\": 15, \"char_classes\": {\"lowercase\": true, \"uppercase\": true, \"digits\": true, \"symbols\": true}, \"issues\": [], \"recommendations\": []}\n",
+            "stderr": ""
+          },
+          {
+            "command": "python cli.py --password \"password123\"",
+            "returncode": 0,
+            "elapsed_sec": 0.099,
+            "stdout": "Password: password123\nLength: 11 characters\nEntropy: 56.87 bits\nScore: 40/100\nRating: Fair\n\nCharacter Classes:\n  lowercase: present\n  uppercase: absent\n  digits: present\n  symbols: absent\n\nIssues Detected:\n  - Password contains a common weak word: 'password'.\n  - Password contains a sequential ascending run of 3 or more alphanumeric characters.\n\nRecommendations:\n  - Avoid using common passwords or dictionary words.\n  - Avoid using sequential character patterns like 'abc' or '123'.\n",
+            "stderr": ""
+          }
+        ],
+        "passed_verification": false,
+        "verification_error": "Command `python -m unittest discover -s . -p \"test_*.py\" -v` failed (exit 1):\ntest_analyzer (unittest.loader._FailedTest.test_analyzer) ... ERROR\n\n======================================================================\nERROR: test_analyzer (unittest.loader._FailedTest.test_analyzer)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_analyzer\nTraceback (most recent call last):\n  File \"C:\\Python314\\Lib\\unittest\\loader.py\", line 426, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"C:\\Python314\\Lib\\unittest\\loader.py\", line 367, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project1\\test_analyzer.py\", line 13\n    self.assertEqual(result[\"length\", 11)\n                                        ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)"
+      },
+      {
+        "id": "project3",
+        "mode": "no_thinking (reasoning_effort=none, enable_thinking=false, max_tokens=4500)",
+        "elapsed_sec": 142.195,
+        "http_ok": true,
+        "gpu_after": {
+          "timestamp": "2026-12-13T00:54:17.280411+00:00",
+          "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+          "vram_used_mb": 6651,
+          "vram_total_mb": 8188,
+          "gpu_util_pct": 98,
+          "power_draw_w": 55.53,
+          "temp_c": 55.68
+        },
+        "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\raw_responses\\project3_supplementary_no_thinking.json",
+        "usage": {
+          "prompt_tokens": 487,
+          "completion_tokens": 3628,
+          "reasoning_tokens": 0,
+          "total_tokens": 4115,
+          "tokens_per_sec": 25.51,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 487,
+            "prompt_ms": 2804.4,
+            "prompt_per_token_ms": 5.759,
+            "prompt_per_second": 173.7,
+            "predicted_n": 3628,
+            "predicted_ms": 139363.2,
+            "predicted_per_token_ms": 38.413,
+            "predicted_per_second": 26.0,
+            "draft_n": 2656,
+            "draft_n_accepted": 2132
+          }
+        },
+        "finish_reason": "stop",
+        "parse_error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 12222 (char 12221)",
+        "passed_verification": false
+      }
+    ]
+  },
+  "gpu_final_after_supplementary": {
+    "timestamp": "2026-12-13T00:54:17.334483+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_used_mb": 6651,
+    "vram_total_mb": 8188,
+    "gpu_util_pct": 98,
+    "power_draw_w": 55.53,
+    "temp_c": 55.68
+  }
+}

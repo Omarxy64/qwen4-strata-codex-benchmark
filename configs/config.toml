@@ -1,0 +1,25 @@
+model = "qwen4-35b-a3b-compact"
+model_provider = "strata"
+model_context_window = 65536
+model_auto_compact_token_limit = 36000
+model_reasoning_effort = "low"
+model_reasoning_summary = "concise"
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+check_for_update_on_startup = false
+
+[model_providers.strata]
+name = "Strata (local)"
+base_url = "http://127.0.0.1:8080/v1"
+wire_api = "responses"
+experimental_bearer_token = "strata-local"
+stream_idle_timeout_ms = 600000
+
+[model_providers.strata.capabilities]
+remote_compaction = "unsupported"
+
+[tui]
+screen_reader_detection_done = true
+
+[windows]
+sandbox = "unelevated"

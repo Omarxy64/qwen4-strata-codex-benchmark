@@ -1,0 +1,72 @@
+{
+ "exe": "component:strata-q4-lite/strata-q4-lite",
+ "args": [
+  "--model",
+  "D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Compact.strata",
+  "--ple-gguf",
+  "D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q4.gguf",
+  "--max-ctx",
+  "65536",
+  "--kv",
+  "q4_0",
+  "--vram-reserve",
+  "768"
+ ],
+ "cwd": "<USER_HOME>\\AppData\\Local\\Strata\\terminal\\0.1.78",
+ "tokenizer": "D:\\Strata\\packs\\qwen4-35b-a3b-compact\\tokenizer",
+ "model_name": "qwen4-35b-a3b-compact",
+ "arch": "qwen4exp_q4_lite",
+ "log": "<USER_HOME>\\AppData\\Local\\Strata\\launch\\qwen4-codex-64k.engine.log",
+ "lib_dirs": [],
+ "port": 8080,
+ "drafting": "off",
+ "effort": "low",
+ "thinking": "on",
+ "reasoning_budget_tokens": 2048,
+ "codex_compaction_cache": true,
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "top_k": 20,
+  "presence_penalty": 0.4
+ },
+ "ui_thinking_written": "on",
+ "qwen4_mtp": "D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-MTP.strata",
+ "qwen4_mtp_mode": "on",
+ "gpu": 0,
+ "gpus_asked": true,
+ "shape_title": "Qwen Qwen4-35B-A3B",
+ "args_written": [
+  "--model",
+  "D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Compact.strata",
+  "--ple-gguf",
+  "D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q4.gguf",
+  "--max-ctx",
+  "65536",
+  "--kv",
+  "q4_0",
+  "--vram-reserve",
+  "768"
+ ],
+ "state_epoch": 1,
+ "host": "127.0.0.1",
+ "open_browser": false,
+ "env": {
+  "STRATA_ROUTE_TAIL_SKIP": "4"
+ },
+ "ui_effort_base": {
+  "effort": "high",
+  "thinking": "on",
+  "ui_thinking_written": "on"
+ },
+ "args_derived": [
+  "--model",
+  "D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Compact.strata",
+  "--ple-gguf",
+  "D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q4.gguf",
+  "--max-ctx",
+  "65536",
+  "--kv",
+  "q4_0"
+ ]
+}

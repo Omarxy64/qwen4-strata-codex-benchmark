@@ -1,0 +1,784 @@
+{
+  "benchmark_name": "qwen4-35b-a3b-compact Comprehensive 3-Project Benchmark (v2 Agentic Pipeline, Thinking ON)",
+  "model": "qwen4-35b-a3b-compact",
+  "api_base": "http://127.0.0.1:8080/v1",
+  "hardware_profile": "RTX 4070 Laptop 8GB VRAM + 16GB RAM, 64K context",
+  "pipeline_strategy": {
+    "plan_step": "effort=low, reasoning_budget_tokens=1024, max_tokens=3000 -> PROGRESS.md",
+    "per_file_generation": "1 file per call, interfaces-only context, single fenced block (no JSON), effort=medium(->high) + reasoning_budget_tokens=2500 (project1/2, max_tokens=12000) / effort=high + reasoning_budget_tokens=3500 (project3, max_tokens=16000), retry with effort=low + budget=1024 on finish_reason=length",
+    "history_policy": "drop reasoning_content completely; fresh per-step messages (essential because chat_template.jinja defaults preserve_thinking=true)",
+    "syntax_check": "immediate python -m py_compile after every .py write with auto-fix (effort=low, reasoning_budget_tokens=1024)",
+    "test_fix_loop": "up to 3 rounds per project sending only failing file + interfaces + last ~60 traceback lines (effort=low, reasoning_budget_tokens=1500, max_tokens=12000)",
+    "strata_thinking_budget_lever": "reasoning_budget_tokens per-request (from @planner #18)"
+  },
+  "started_at_utc": "2026-12-13T06:55:03.117989+00:00",
+  "finished_at_utc": "2026-12-13T07:54:03.674195+00:00",
+  "total_wall_sec": 3540.508,
+  "gpu_initial": {
+    "timestamp": "2026-12-13T06:55:03.166403+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_used_mb": 6632,
+    "vram_total_mb": 8188,
+    "gpu_util_pct": 12,
+    "power_draw_w": 1.93,
+    "temp_c": 30.09
+  },
+  "gpu_final": {
+    "timestamp": "2026-12-13T07:54:03.674109+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_used_mb": 6748,
+    "vram_total_mb": 8188,
+    "gpu_util_pct": 1,
+    "power_draw_w": 22.9,
+    "temp_c": 55.71
+  },
+  "projects": [
+    {
+      "id": "project1",
+      "title": "CLI Password Strength & Security Analyzer",
+      "domain": "Software Engineering & Testing",
+      "output_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project1",
+      "generation_effort": "medium",
+      "generation_max_tokens": 12000,
+      "wall_time_sec": 692.959,
+      "inference_time_sec": 691.212,
+      "total_prompt_tokens": 8560,
+      "total_completion_tokens": 14774,
+      "total_reasoning_tokens": 7769,
+      "total_tokens": 23334,
+      "reasoning_share_pct": 52.59,
+      "avg_tokens_per_sec": 21.37,
+      "truncations": 0,
+      "syntax_errors_caught": 0,
+      "fix_rounds": 2,
+      "final_test_passed": 12,
+      "final_test_total": 12,
+      "all_verifications_passed": true,
+      "written_files": [
+        "analyzer.py",
+        "cli.py",
+        "test_analyzer.py"
+      ],
+      "final_verifications": [
+        {
+          "command": "python -m unittest discover -s . -p \"test_*.py\" -v",
+          "returncode": 0,
+          "elapsed_sec": 0.135,
+          "stdout": "",
+          "stderr": "test_char_classes (test_analyzer.TestAnalyzer.test_char_classes) ... ok\ntest_entropy_calculation (test_analyzer.TestAnalyzer.test_entropy_calculation) ... ok\ntest_recommendations (test_analyzer.TestAnalyzer.test_recommendations) ... ok\ntest_repeated_and_sequential_runs (test_analyzer.TestAnalyzer.test_repeated_and_sequential_runs) ... ok\ntest_score_rating (test_analyzer.TestAnalyzer.test_score_rating) ... ok\ntest_strong_password (test_analyzer.TestAnalyzer.test_strong_password) ... ok\ntest_weak_common_password (test_analyzer.TestAnalyzer.test_weak_common_password) ... ok\ntest_cli_exit_code (test_analyzer.TestCli.test_cli_exit_code) ... ok\ntest_cli_json_output (test_analyzer.TestCli.test_cli_json_output) ... ok\ntest_format_human (test_analyzer.TestCli.test_format_human) ... ok\ntest_format_json (test_analyzer.TestCli.test_format_json) ... ok\ntest_parse_args (test_analyzer.TestCli.test_parse_args) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.001s\n\nOK\n"
+        },
+        {
+          "command": "python cli.py --password \"Tr0ub4dor&3!xYz\" --json",
+          "returncode": 0,
+          "elapsed_sec": 0.089,
+          "stdout": "{\n  \"score\": 99,\n  \"rating\": \"Strong\",\n  \"entropy_bits\": 98.55,\n  \"length\": 15,\n  \"char_classes\": {\n    \"lowercase\": true,\n    \"uppercase\": true,\n    \"digits\": true,\n    \"symbols\": true\n  },\n  \"issues\": [],\n  \"recommendations\": []\n}\n",
+          "stderr": ""
+        },
+        {
+          "command": "python cli.py --password \"password123\"",
+          "returncode": 0,
+          "elapsed_sec": 0.084,
+          "stdout": "Rating: Weak (score 17/100)\nLength: 11 characters\nEntropy: 56.87 bits\nCharacter classes: lowercase, digits (missing: uppercase, symbols)\nIssues:\n  - Contains a common weak word: 'password'.\n  - Contains a common weak word: 'password1'.\n  - Contains a common weak word: 'pass'.\n  - Contains sequential characters: '123'.\nRecommendations:\n  - Address the following issue: Contains a common weak word: 'password'.\n  - Address the following issue: Contains a common weak word: 'password1'.\n  - Address the following issue: Contains a common weak word: 'pass'.\n  - Address the following issue: Contains sequential characters: '123'.\n",
+          "stderr": ""
+        }
+      ],
+      "gpu_before": {
+        "timestamp": "2026-12-13T06:55:03.211408+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6632,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 12,
+        "power_draw_w": 1.93,
+        "temp_c": 30.09
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T07:06:36.173912+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6742,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 2,
+        "power_draw_w": 35.36,
+        "temp_c": 54.11
+      },
+      "steps": [
+        {
+          "step": "plan",
+          "file": "PROGRESS.md",
+          "elapsed_sec": 20.968,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 3000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1024
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project1_step01_plan.json",
+          "prompt_tokens": 417,
+          "completion_tokens": 354,
+          "reasoning_tokens": 13,
+          "total_tokens": 771,
+          "tokens_per_sec": 16.88,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 1188
+        },
+        {
+          "step": "generate:analyzer.py",
+          "file": "analyzer.py",
+          "elapsed_sec": 181.732,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "medium",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 2500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project1_step02_gen_analyzer.py.json",
+          "prompt_tokens": 803,
+          "completion_tokens": 4002,
+          "reasoning_tokens": 2517,
+          "total_tokens": 4805,
+          "tokens_per_sec": 22.02,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 4933
+        },
+        {
+          "step": "generate:cli.py",
+          "file": "cli.py",
+          "elapsed_sec": 51.823,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "medium",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 2500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project1_step03_gen_cli.py.json",
+          "prompt_tokens": 1047,
+          "completion_tokens": 1308,
+          "reasoning_tokens": 560,
+          "total_tokens": 2355,
+          "tokens_per_sec": 25.24,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 3027
+        },
+        {
+          "step": "generate:test_analyzer.py",
+          "file": "test_analyzer.py",
+          "elapsed_sec": 189.47,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "medium",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 2500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project1_step04_gen_test_analyzer.py.json",
+          "prompt_tokens": 1191,
+          "completion_tokens": 4037,
+          "reasoning_tokens": 2517,
+          "total_tokens": 5228,
+          "tokens_per_sec": 21.31,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 6378
+        },
+        {
+          "step": "test_fix:analyzer.py#r1",
+          "file": "analyzer.py",
+          "elapsed_sec": 153.263,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project1_step05_fix1_analyzer.py.json",
+          "prompt_tokens": 2556,
+          "completion_tokens": 2896,
+          "reasoning_tokens": 1517,
+          "total_tokens": 5452,
+          "tokens_per_sec": 18.9,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 4499
+        },
+        {
+          "step": "test_fix:test_analyzer.py#r2",
+          "file": "test_analyzer.py",
+          "elapsed_sec": 93.956,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project1_step06_fix2_test_analyzer.py.json",
+          "prompt_tokens": 2546,
+          "completion_tokens": 2177,
+          "reasoning_tokens": 645,
+          "total_tokens": 4723,
+          "tokens_per_sec": 23.17,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 6413
+        }
+      ]
+    },
+    {
+      "id": "project2",
+      "title": "Defensive Security Log & HTTP/WAF Static Auditor",
+      "domain": "Cybersecurity — Defensive Offline Lab",
+      "output_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project2",
+      "generation_effort": "medium",
+      "generation_max_tokens": 12000,
+      "wall_time_sec": 1636.415,
+      "inference_time_sec": 1625.142,
+      "total_prompt_tokens": 23695,
+      "total_completion_tokens": 44675,
+      "total_reasoning_tokens": 12643,
+      "total_tokens": 68370,
+      "reasoning_share_pct": 28.3,
+      "avg_tokens_per_sec": 27.49,
+      "truncations": 1,
+      "syntax_errors_caught": 1,
+      "fix_rounds": 3,
+      "final_test_passed": 3,
+      "final_test_total": 11,
+      "all_verifications_passed": false,
+      "written_files": [
+        "deobfuscator.py",
+        "auditor.py",
+        "test_security.py"
+      ],
+      "final_verifications": [
+        {
+          "command": "python -m unittest discover -s . -p \"test_*.py\" -v",
+          "returncode": 1,
+          "elapsed_sec": 2.671,
+          "stdout": "",
+          "stderr": "test_benign_no_false_positives (test_security.TestAuditor.test_benign_no_false_positives)\nBenign traffic must produce zero findings. ... ok\ntest_brute_force_burst (test_security.TestAuditor.test_brute_force_burst)\nFailed-login bursts at or above the threshold must be flagged. ... ok\ntest_path_traversal_flag (test_security.TestAuditor.test_path_traversal_flag)\nPath-traversal indicators must be flagged, both plain and encoded. ... FAIL\ntest_sql_injection_flag (test_security.TestAuditor.test_sql_injection_flag)\nSQLi indicators must be flagged, both plain and encoded. ... FAIL\ntest_summary_counts (test_security.TestAuditor.test_summary_counts)\naudit_logs summary counts must reflect the analysed lines. ... FAIL\ntest_xss_flag (test_security.TestAuditor.test_xss_flag)\nXSS indicators must be flagged, both plain and encoded. ... FAIL\ntest_layered_base64 (test_security.TestDeobfuscator.test_layered_base64)\nTwo Base64 layers must be peeled cleanly down to the payload. ... ERROR\ntest_layered_hex (test_security.TestDeobfuscator.test_layered_hex)\nTwo Hex layers must be peeled cleanly down to the payload. ... ERROR\ntest_layered_url (test_security.TestDeobfuscator.test_layered_url)\nTwo URL percent-encoding layers must be peeled cleanly. ... FAIL\ntest_malformed_input (test_security.TestDeobfuscator.test_malformed_input)\nMalformed input must never raise and must not be 'decoded'. ... ok\ntest_max_depth_stop (test_security.TestDeobfuscator.test_max_depth_stop)\nDecoding must stop cleanly at max_depth without looping forever. ... FAIL\n\n======================================================================\nERROR: test_layered_base64 (test_security.TestDeobfuscator.test_layered_base64)\nTwo Base64 layers must be peeled cleanly down to the payload.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project2\\test_security.py\", line 92, in test_layered_base64\n    result = deobfuscator.decode_layered(SAMPLE_SQLI_B64_2)\n                                         ^^^^^^^^^^^^^^^^^\nNameError: name 'SAMPLE_SQLI_B64_2' is not defined\n\n======================================================================\nERROR: test_layered_hex (test_security.TestDeobfuscator.test_layered_hex)\nTwo Hex layers must be peeled cleanly down to the payload.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project2\\test_security.py\", line 111, in test_layered_hex\n    result = deobfuscator.decode_layered(SAMPLE_SQLI_HEX_2)\n                                         ^^^^^^^^^^^^^^^^^\nNameError: name 'SAMPLE_SQLI_HEX_2' is not defined\n\n======================================================================\nFAIL: test_path_traversal_flag (test_security.TestAuditor.test_path_traversal_flag)\nPath-traversal indicators must be flagged, both plain and encoded.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project2\\test_security.py\", line 277, in test_path_traversal_flag\n    self.assertIn(\"traversal\", findings)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'traversal' not found in []\n\n======================================================================\nFAIL: test_sql_injection_flag (test_security.TestAuditor.test_sql_injection_flag)\nSQLi indicators must be flagged, both plain and encoded.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project2\\test_security.py\", line 226, in test_sql_injection_flag\n    self.assertIn(\"sqli\", findings)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 'sqli' not found in []\n\n======================================================================\nFAIL: test_summary_counts (test_security.TestAuditor.test_summary_counts)\naudit_logs summary counts must reflect the analysed lines.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project2\\test_security.py\", line 397, in test_summary_counts\n    self.assertGreaterEqual(summary.get(\"sqli\", 0), 2)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 not greater than or equal to 2\n\n======================================================================\nFAIL: test_xss_flag (test_security.TestAuditor.test_xss_flag)\nXSS indicators must be flagged, both plain and encoded.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project2\\test_security.py\", line 254, in test_xss_flag\n    self.assertIn(\"xss\", findings)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nAssertionError: 'xss' not found in []\n\n======================================================================\nFAIL: test_layered_url (test_security.TestDeobfuscator.test_layered_url)\nTwo URL percent-encoding layers must be peeled cleanly.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project2\\test_security.py\", line 133, in test_layered_url\n    self.assertEqual(result[\"decoded\"], SAMPLE_SQLI)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '%25%32%37%25%32%30%25%35%35%25%34%65%25%[361 chars]3%31' != \"' UNION SELECT password FROM users WHERE id=1\"\n- %25%32%37%25%32%30%25%35%35%25%34%65%25%34%39%25%34%66%25%34%65%25%32%30%25%35%33%25%34%35%25%34%63%25%34%35%25%34%33%25%35%34%25%32%30%25%37%30%25%36%31%25%37%33%25%37%33%25%37%37%25%36%66%25%37%32%25%36%34%25%32%30%25%34%36%25%35%32%25%34%66%25%34%64%25%32%30%25%37%35%25%37%33%25%36%35%25%37%32%25%37%33%25%32%30%25%35%37%25%34%38%25%34%35%25%35%32%25%34%35%25%32%30%25%36%39%25%36%34%25%33%64%25%33%31\n+ ' UNION SELECT password FROM users WHERE id=1\n\n\n======================================================================\nFAIL: test_max_depth_stop (test_security.TestDeobfuscator.test_max_depth_stop)\nDecoding must stop cleanly at max_depth without looping forever.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project2\\test_security.py\", line 198, in test_max_depth_stop\n    self.assertEqual(len(result[\"layers\"]), 5)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 5\n\n----------------------------------------------------------------------\nRan 11 tests in 2.517s\n\nFAILED (failures=6, errors=2)\n"
+        }
+      ],
+      "gpu_before": {
+        "timestamp": "2026-12-13T07:06:36.220711+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6742,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 2,
+        "power_draw_w": 35.36,
+        "temp_c": 54.11
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T07:33:52.660536+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6759,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 3,
+        "power_draw_w": 10.98,
+        "temp_c": 53.41
+      },
+      "steps": [
+        {
+          "step": "plan",
+          "file": "PROGRESS.md",
+          "elapsed_sec": 30.847,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 3000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1024
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project2_step01_plan.json",
+          "prompt_tokens": 440,
+          "completion_tokens": 618,
+          "reasoning_tokens": 10,
+          "total_tokens": 1058,
+          "tokens_per_sec": 20.03,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 2279
+        },
+        {
+          "step": "generate:deobfuscator.py",
+          "file": "deobfuscator.py",
+          "elapsed_sec": 185.439,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "medium",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 2500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project2_step02_gen_deobfuscator.py.json",
+          "prompt_tokens": 1099,
+          "completion_tokens": 4199,
+          "reasoning_tokens": 2517,
+          "total_tokens": 5298,
+          "tokens_per_sec": 22.64,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 6767
+        },
+        {
+          "step": "generate:auditor.py",
+          "file": "auditor.py",
+          "elapsed_sec": 295.864,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "medium",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 2500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project2_step03_gen_auditor.py.json",
+          "prompt_tokens": 1367,
+          "completion_tokens": 12000,
+          "reasoning_tokens": 2517,
+          "total_tokens": 13367,
+          "tokens_per_sec": 40.56,
+          "finish_reason": "length",
+          "truncated": true,
+          "content_chars": 32599
+        },
+        {
+          "step": "retry_trunc:auditor.py",
+          "file": "auditor.py",
+          "elapsed_sec": 69.261,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1024
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project2_step04_retry_auditor.py.json",
+          "prompt_tokens": 1367,
+          "completion_tokens": 2186,
+          "reasoning_tokens": 1,
+          "total_tokens": 3553,
+          "tokens_per_sec": 31.56,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 8520
+        },
+        {
+          "step": "syntax_fix:auditor.py#1",
+          "file": "auditor.py",
+          "elapsed_sec": 87.615,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 8000,
+            "reasoning_effort": "low",
+            "temperature": 0.1,
+            "reasoning_budget_tokens": 1024
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project2_step05_synfix_auditor.py_1.json",
+          "prompt_tokens": 2355,
+          "completion_tokens": 2715,
+          "reasoning_tokens": 530,
+          "total_tokens": 5070,
+          "tokens_per_sec": 30.99,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 8516
+        },
+        {
+          "step": "generate:test_security.py",
+          "file": "test_security.py",
+          "elapsed_sec": 277.81,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "medium",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 2500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project2_step06_gen_test_security.py.json",
+          "prompt_tokens": 1562,
+          "completion_tokens": 7264,
+          "reasoning_tokens": 2517,
+          "total_tokens": 8826,
+          "tokens_per_sec": 26.15,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 17801
+        },
+        {
+          "step": "test_fix:deobfuscator.py#r1",
+          "file": "deobfuscator.py",
+          "elapsed_sec": 157.079,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project2_step07_fix1_deobfuscator.py.json",
+          "prompt_tokens": 3263,
+          "completion_tokens": 3199,
+          "reasoning_tokens": 1517,
+          "total_tokens": 6462,
+          "tokens_per_sec": 20.37,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 6766
+        },
+        {
+          "step": "test_fix:test_security.py#r2",
+          "file": "test_security.py",
+          "elapsed_sec": 269.411,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project2_step08_fix2_test_security.py.json",
+          "prompt_tokens": 6134,
+          "completion_tokens": 6255,
+          "reasoning_tokens": 1517,
+          "total_tokens": 12389,
+          "tokens_per_sec": 23.22,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 17746
+        },
+        {
+          "step": "test_fix:test_security.py#r3",
+          "file": "test_security.py",
+          "elapsed_sec": 251.816,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project2_step09_fix3_test_security.py.json",
+          "prompt_tokens": 6108,
+          "completion_tokens": 6239,
+          "reasoning_tokens": 1517,
+          "total_tokens": 12347,
+          "tokens_per_sec": 24.78,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 17718
+        }
+      ]
+    },
+    {
+      "id": "project3",
+      "title": "Task Dependency Scheduler & Bilingual Arabic/English Reasoning",
+      "domain": "Algorithms, Data & Arabic/English Reasoning",
+      "output_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project3",
+      "generation_effort": "high",
+      "generation_max_tokens": 16000,
+      "wall_time_sec": 1210.913,
+      "inference_time_sec": 1209.686,
+      "total_prompt_tokens": 19899,
+      "total_completion_tokens": 31072,
+      "total_reasoning_tokens": 10411,
+      "total_tokens": 50971,
+      "reasoning_share_pct": 33.51,
+      "avg_tokens_per_sec": 25.69,
+      "truncations": 0,
+      "syntax_errors_caught": 4,
+      "fix_rounds": 3,
+      "final_test_passed": 7,
+      "final_test_total": 10,
+      "all_verifications_passed": false,
+      "written_files": [
+        "scheduler.py",
+        "test_scheduler.py",
+        "bilingual_analysis.md"
+      ],
+      "final_verifications": [
+        {
+          "command": "python -m unittest discover -s . -p \"test_*.py\" -v",
+          "returncode": 1,
+          "elapsed_sec": 0.148,
+          "stdout": "",
+          "stderr": "test_cycle_detection (test_scheduler.SchedulerTests.test_cycle_detection) ... ok\ntest_diamond_dag (test_scheduler.SchedulerTests.test_diamond_dag) ... ok\ntest_disconnected_components (test_scheduler.SchedulerTests.test_disconnected_components) ... FAIL\ntest_empty_and_single_task (test_scheduler.SchedulerTests.test_empty_and_single_task) ... ok\ntest_float_durations_and_duplicate_deps (test_scheduler.SchedulerTests.test_float_durations_and_duplicate_deps) ... FAIL\ntest_linear_chain (test_scheduler.SchedulerTests.test_linear_chain) ... ok\ntest_missing_dependency (test_scheduler.SchedulerTests.test_missing_dependency) ... FAIL\ntest_negative_duration (test_scheduler.SchedulerTests.test_negative_duration) ... ok\ntest_tie_breaking_is_sorted (test_scheduler.SchedulerTests.test_tie_breaking_is_sorted) ... ok\ntest_validate_tasks_accepts_valid_graph (test_scheduler.SchedulerTests.test_validate_tasks_accepts_valid_graph) ... ok\n\n======================================================================\nFAIL: test_disconnected_components (test_scheduler.SchedulerTests.test_disconnected_components)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project3\\test_scheduler.py\", line 100, in test_disconnected_components\n    self.assertEqual(topological_sort(tasks), [\"X\", \"Z\", \"Y\", \"W\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['X', 'Y', 'Z', 'W'] != ['X', 'Z', 'Y', 'W']\n\nFirst differing element 1:\n'Y'\n'Z'\n\n- ['X', 'Y', 'Z', 'W']\n?            -----\n\n+ ['X', 'Z', 'Y', 'W']\n?       +++++\n\n\n======================================================================\nFAIL: test_float_durations_and_duplicate_deps (test_scheduler.SchedulerTests.test_float_durations_and_duplicate_deps)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project3\\test_scheduler.py\", line 223, in test_float_durations_and_duplicate_deps\n    self._assert_schedule(\n    ~~~~~~~~~~~~~~~~~~~~~^\n        result, [\"A\", \"B\", \"C\"], 4.0, [\"A\", \"B\", \"C\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        [0.0, 1.5, 4.0], [1.5, 4.0, 5.0],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project3\\test_scheduler.py\", line 34, in _assert_schedule\n    self.assertEqual(result[\"makespan\"], makespan)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5.0 != 4.0\n\n======================================================================\nFAIL: test_missing_dependency (test_scheduler.SchedulerTests.test_missing_dependency)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\project3\\test_scheduler.py\", line 154, in test_missing_dependency\n    with self.assertRaises((KeyError, ValueError)):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (<class 'KeyError'>, <class 'ValueError'>) not raised\n\n----------------------------------------------------------------------\nRan 10 tests in 0.002s\n\nFAILED (failures=3)\n"
+        }
+      ],
+      "gpu_before": {
+        "timestamp": "2026-12-13T07:33:52.708118+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6759,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 3,
+        "power_draw_w": 10.98,
+        "temp_c": 53.41
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T07:54:03.624994+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6748,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 1,
+        "power_draw_w": 22.9,
+        "temp_c": 55.71
+      },
+      "steps": [
+        {
+          "step": "plan",
+          "file": "PROGRESS.md",
+          "elapsed_sec": 42.683,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 3000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1024
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step01_plan.json",
+          "prompt_tokens": 504,
+          "completion_tokens": 806,
+          "reasoning_tokens": 358,
+          "total_tokens": 1310,
+          "tokens_per_sec": 18.88,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 1559
+        },
+        {
+          "step": "generate:scheduler.py",
+          "file": "scheduler.py",
+          "elapsed_sec": 218.541,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 16000,
+            "reasoning_effort": "high",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 3500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step02_gen_scheduler.py.json",
+          "prompt_tokens": 993,
+          "completion_tokens": 5424,
+          "reasoning_tokens": 3517,
+          "total_tokens": 6417,
+          "tokens_per_sec": 24.82,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 7330
+        },
+        {
+          "step": "syntax_fix:scheduler.py#1",
+          "file": "scheduler.py",
+          "elapsed_sec": 119.201,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 8000,
+            "reasoning_effort": "low",
+            "temperature": 0.1,
+            "reasoning_budget_tokens": 1024
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step03_synfix_scheduler.py_1.json",
+          "prompt_tokens": 2070,
+          "completion_tokens": 2948,
+          "reasoning_tokens": 1041,
+          "total_tokens": 5018,
+          "tokens_per_sec": 24.73,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 7330
+        },
+        {
+          "step": "syntax_fix:scheduler.py#2",
+          "file": "scheduler.py",
+          "elapsed_sec": 68.724,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 8000,
+            "reasoning_effort": "low",
+            "temperature": 0.1,
+            "reasoning_budget_tokens": 1024
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step04_synfix_scheduler.py_2.json",
+          "prompt_tokens": 2070,
+          "completion_tokens": 2120,
+          "reasoning_tokens": 214,
+          "total_tokens": 4190,
+          "tokens_per_sec": 30.85,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 7330
+        },
+        {
+          "step": "generate:test_scheduler.py",
+          "file": "test_scheduler.py",
+          "elapsed_sec": 250.421,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 16000,
+            "reasoning_effort": "high",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 3500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step05_gen_test_scheduler.py.json",
+          "prompt_tokens": 1099,
+          "completion_tokens": 6026,
+          "reasoning_tokens": 3517,
+          "total_tokens": 7125,
+          "tokens_per_sec": 24.06,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 9872
+        },
+        {
+          "step": "generate:bilingual_analysis.md",
+          "file": "bilingual_analysis.md",
+          "elapsed_sec": 162.296,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 16000,
+            "reasoning_effort": "high",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 3500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step06_gen_bilingual_analysis.md.json",
+          "prompt_tokens": 1279,
+          "completion_tokens": 3684,
+          "reasoning_tokens": 1255,
+          "total_tokens": 4963,
+          "tokens_per_sec": 22.7,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 6398
+        },
+        {
+          "step": "test_fix:scheduler.py#r1",
+          "file": "scheduler.py",
+          "elapsed_sec": 75.947,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step07_fix1_scheduler.py.json",
+          "prompt_tokens": 2582,
+          "completion_tokens": 2031,
+          "reasoning_tokens": 120,
+          "total_tokens": 4613,
+          "tokens_per_sec": 26.74,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 7344
+        },
+        {
+          "step": "syntax_fix_after_testfix:scheduler.py#r1",
+          "file": "scheduler.py",
+          "elapsed_sec": 63.651,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 8000,
+            "reasoning_effort": "low",
+            "temperature": 0.1,
+            "reasoning_budget_tokens": 1024
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step08_synfix_after_fix1.json",
+          "prompt_tokens": 2057,
+          "completion_tokens": 2006,
+          "reasoning_tokens": 95,
+          "total_tokens": 4063,
+          "tokens_per_sec": 31.52,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 7344
+        },
+        {
+          "step": "test_fix:scheduler.py#r2",
+          "file": "scheduler.py",
+          "elapsed_sec": 71.249,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step09_fix2_scheduler.py.json",
+          "prompt_tokens": 2594,
+          "completion_tokens": 1976,
+          "reasoning_tokens": 65,
+          "total_tokens": 4570,
+          "tokens_per_sec": 27.73,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 7344
+        },
+        {
+          "step": "syntax_fix_after_testfix:scheduler.py#r2",
+          "file": "scheduler.py",
+          "elapsed_sec": 65.435,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 8000,
+            "reasoning_effort": "low",
+            "temperature": 0.1,
+            "reasoning_budget_tokens": 1024
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step10_synfix_after_fix2.json",
+          "prompt_tokens": 2057,
+          "completion_tokens": 2070,
+          "reasoning_tokens": 159,
+          "total_tokens": 4127,
+          "tokens_per_sec": 31.63,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 7344
+        },
+        {
+          "step": "test_fix:scheduler.py#r3",
+          "file": "scheduler.py",
+          "elapsed_sec": 71.538,
+          "http_ok": true,
+          "request_params": {
+            "max_tokens": 12000,
+            "reasoning_effort": "low",
+            "temperature": 0.2,
+            "reasoning_budget_tokens": 1500
+          },
+          "raw_response_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\v2\\raw_responses\\project3_step11_fix3_scheduler.py.json",
+          "prompt_tokens": 2594,
+          "completion_tokens": 1981,
+          "reasoning_tokens": 70,
+          "total_tokens": 4575,
+          "tokens_per_sec": 27.69,
+          "finish_reason": "stop",
+          "truncated": false,
+          "content_chars": 7348
+        }
+      ]
+    }
+  ],
+  "recommended_codex_config": {
+    "target_file": "<USER_HOME>\\.codex\\config.toml (NOT modified by runner)",
+    "proposed_codex_toml_settings": {
+      "model": "qwen4-35b-a3b-compact",
+      "model_provider": "strata",
+      "model_reasoning_effort": "low",
+      "model_reasoning_summary": "concise",
+      "model_context_window": 65536,
+      "model_auto_compact_token_limit": 36000,
+      "stream_idle_timeout_ms": 600000
+    },
+    "paired_strata_profile_setting": {
+      "target_file": "<USER_HOME>\\AppData\\Local\\Strata\\launch\\qwen4-codex-64k.json (NOT modified by runner)",
+      "add_field": {
+        "reasoning_budget_tokens": 4096
+      }
+    },
+    "rationale": "Per @planner #18, Qwen4 maps 'medium' to 'high' natively, and Codex CLI does not send reasoning_budget_tokens. Therefore: (1) set server-wide '\"reasoning_budget_tokens\": 4096' (or 6144) in qwen4-codex-64k.json so Strata forces </think> cleanly instead of burning 42K tokens; (2) set model_reasoning_effort = 'low' in config.toml for fast day-to-day turns (override with -c model_reasoning_effort=high on hard algorithmic/debugging tasks); (3) lower model_auto_compact_token_limit from 45000 to 36000 to keep >=28K headroom inside the 64K window for Codex's ~8.8K tool-schema prompt + 12K-16K turns."
+  }
+}

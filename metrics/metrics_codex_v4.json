@@ -1,0 +1,189 @@
+{
+  "benchmark_name": "qwen4-35b-a3b-compact Comprehensive 3-Project Benchmark (codex_v4 Real Codex CLI)",
+  "model": "qwen4-35b-a3b-compact",
+  "api_base": "http://127.0.0.1:8080/v1",
+  "hardware_profile": "RTX 4070 Laptop 8GB VRAM + 16GB RAM, 64K context",
+  "applied_configs": {
+    "strata_profile": "<USER_HOME>\\AppData\\Local\\Strata\\launch\\qwen4-codex-64k.json (backup: .bak-codex-v4; reasoning_budget_tokens=2560, codex_compaction_cache=true, sampling={temperature:0.3, top_p:0.9, top_k:20, presence_penalty:0.4})",
+    "codex_config": "<USER_HOME>\\.codex\\config.toml (backup: .bak-codex-v4; sandbox_mode=workspace-write + [windows] sandbox=unelevated, model_reasoning_effort=low, model_reasoning_summary=concise, model_auto_compact_token_limit=36000)",
+    "agents_md": "<USER_HOME>\\.codex\\AGENTS.md (backup: .bak-codex-v4; added rules 4-7: workspace-only, Python 3.10 simple types + modular files, mandatory py_compile+unittest, Arabic quality)",
+    "windows_sandbox_smoke_test": {
+      "result": "PASSED (workspace-write + windows unelevated created hello.txt and ran python --version -> Python 3.14.6 in 55.83s, 9545 tokens)"
+    }
+  },
+  "per_project_timeout_sec": 900,
+  "started_at_utc": "2026-12-13T10:13:51.071039+00:00",
+  "finished_at_utc": "2026-12-13T11:07:07.916786+00:00",
+  "total_wall_sec": 3196.804,
+  "gpu_initial": {
+    "timestamp": "2026-12-13T10:13:51.123038+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_used_mb": 6752,
+    "vram_total_mb": 8188,
+    "gpu_util_pct": 40,
+    "power_draw_w": 2.99,
+    "temp_c": 45.12
+  },
+  "gpu_final": {
+    "timestamp": "2026-12-13T11:07:07.916725+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_used_mb": 6715,
+    "vram_total_mb": 8188,
+    "gpu_util_pct": 98,
+    "power_draw_w": 53.03,
+    "temp_c": 56.18
+  },
+  "projects": [
+    {
+      "id": "project1",
+      "title": "CLI Password Strength & Security Analyzer",
+      "domain": "Software Engineering & Testing",
+      "project_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v4\\project1",
+      "log_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v4\\logs\\project1.log",
+      "wall_time_sec": 651.056,
+      "exit_code": 0,
+      "timed_out": false,
+      "files_created": [
+        "analyzer.py",
+        "cli.py",
+        "PROGRESS.md",
+        "test_analyzer.py"
+      ],
+      "codex_tokens_used": 35753,
+      "ran_tests_itself": true,
+      "ran_py_compile_itself": true,
+      "strata_stats": {
+        "turns": 17,
+        "total_generated_tokens": 11891,
+        "total_generation_sec": 624.0,
+        "avg_tokens_per_sec": 26.31,
+        "min_tokens_per_sec": 23.0,
+        "max_tokens_per_sec": 28.9,
+        "budgets_observed": [
+          2560
+        ],
+        "budget_hits": 1,
+        "length_truncations": 0
+      },
+      "gpu_before": {
+        "timestamp": "2026-12-13T10:13:51.169558+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6752,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 40,
+        "power_draw_w": 2.99,
+        "temp_c": 45.12
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T10:24:42.288945+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6722,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 4,
+        "power_draw_w": 23.67,
+        "temp_c": 54.63
+      }
+    },
+    {
+      "id": "project2",
+      "title": "Defensive Security Log & HTTP/WAF Static Auditor",
+      "domain": "Cybersecurity — Defensive Offline Lab",
+      "project_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v4\\project2",
+      "log_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v4\\logs\\project2.log",
+      "wall_time_sec": 1248.748,
+      "exit_code": -1,
+      "timed_out": true,
+      "files_created": [
+        "auditor.py",
+        "deobfuscator.py",
+        "indicators.py",
+        "PROGRESS.md",
+        "test_security.py"
+      ],
+      "codex_tokens_used": 118359,
+      "ran_tests_itself": true,
+      "ran_py_compile_itself": true,
+      "strata_stats": {
+        "turns": 48,
+        "total_generated_tokens": 21523,
+        "total_generation_sec": 1239.0,
+        "avg_tokens_per_sec": 29.89,
+        "min_tokens_per_sec": 22.3,
+        "max_tokens_per_sec": 32.5,
+        "budgets_observed": [
+          2560
+        ],
+        "budget_hits": 0,
+        "length_truncations": 0
+      },
+      "gpu_before": {
+        "timestamp": "2026-12-13T10:24:42.360257+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6722,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 4,
+        "power_draw_w": 23.02,
+        "temp_c": 54.07
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T10:45:31.152551+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6712,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 4,
+        "power_draw_w": 33.35,
+        "temp_c": 53.46
+      }
+    },
+    {
+      "id": "project3",
+      "title": "Task Dependency Scheduler & Bilingual Arabic/English Reasoning",
+      "domain": "Algorithms, Data & Arabic/English Reasoning",
+      "project_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v4\\project3",
+      "log_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v4\\logs\\project3.log",
+      "wall_time_sec": 1296.631,
+      "exit_code": -1,
+      "timed_out": true,
+      "files_created": [
+        "bilingual_analysis.md",
+        "PROGRESS.md",
+        "scheduler.py",
+        "test_scheduler.py"
+      ],
+      "codex_tokens_used": null,
+      "ran_tests_itself": true,
+      "ran_py_compile_itself": true,
+      "strata_stats": {
+        "turns": 43,
+        "total_generated_tokens": 23233,
+        "total_generation_sec": 1179.0,
+        "avg_tokens_per_sec": 28.72,
+        "min_tokens_per_sec": 20.1,
+        "max_tokens_per_sec": 33.6,
+        "budgets_observed": [
+          2560
+        ],
+        "budget_hits": 0,
+        "length_truncations": 0
+      },
+      "gpu_before": {
+        "timestamp": "2026-12-13T10:45:31.199800+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6712,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 4,
+        "power_draw_w": 33.35,
+        "temp_c": 53.46
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T11:07:07.870297+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 6715,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 98,
+        "power_draw_w": 53.03,
+        "temp_c": 56.18
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "benchmark_name": "qwen4-35b-a3b-compact Comprehensive 3-Project Benchmark",
+  "model": "qwen4-35b-a3b-compact",
+  "api_base": "http://127.0.0.1:8080/v1",
+  "hardware_profile": "RTX 4070 Laptop 8GB VRAM + 16GB RAM, 64K context",
+  "root_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark",
+  "output_contract": {
+    "format": "json",
+    "schema": {
+      "files": {
+        "<filename>": "<utf-8 file content>"
+      }
+    },
+    "notes": "Each prompt instructs the model to return a single valid JSON object mapping filenames to contents, with no surrounding prose. Runner should strip optional markdown code fences if present before JSON parsing."
+  },
+  "projects": [
+    {
+      "id": "project1",
+      "title": "CLI Password Strength & Security Analyzer",
+      "domain": "Software Engineering & Testing",
+      "output_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project1",
+      "expected_files": [
+        "analyzer.py",
+        "cli.py",
+        "test_analyzer.py"
+      ],
+      "inference_params": {
+        "temperature": 0.2,
+        "max_tokens": 3800,
+        "reasoning_effort": "low"
+      },
+      "prompt": "Build a self-contained Python 3 (standard library only) CLI Password Strength & Security Analyzer with three files: analyzer.py, cli.py, and test_analyzer.py.\n\nRequirements:\n1. analyzer.py:\n   - Provide analyze_password(password: str) -> dict.\n   - Calculate character-pool entropy (bits) and check character classes (lowercase, uppercase, digits, symbols).\n   - Detect weak patterns: short length (<8), common weak words (e.g., password, admin, qwerty, 123456), repeated character runs (3+ identical chars), and sequential runs (3+ ascending/descending alphanumeric chars).\n   - Return a dict with keys: score (0-100 int), rating (Weak/Fair/Good/Strong), entropy_bits (float), length (int), char_classes (dict of bools), issues (list of str), and recommendations (list of str).\n2. cli.py:\n   - Use argparse with --password <str> (required) and --json (flag).\n   - When --json is passed, print valid JSON output of analyze_password; otherwise print a concise human-readable summary.\n   - Exit with code 0 on success.\n3. test_analyzer.py:\n   - Use unittest with at least 6 distinct test cases covering strong passwords, weak/common passwords, entropy calculation, character-class flags, repeated/sequential pattern detection, and CLI --json output.\n\nOutput format:\nReturn ONLY a single valid JSON object with the exact shape {\"files\": {\"analyzer.py\": \"...\", \"cli.py\": \"...\", \"test_analyzer.py\": \"...\"}} and no extra commentary or markdown fences.",
+      "verification_commands": [
+        "python -m unittest discover -s . -p \"test_*.py\" -v",
+        "python cli.py --password \"Tr0ub4dor&3!xYz\" --json",
+        "python cli.py --password \"password123\""
+      ],
+      "scoring_rubric": {
+        "scale": "0-100",
+        "dimensions": [
+          {
+            "name": "correctness_and_tests",
+            "weight": 40,
+            "summary": "All >=6 unit tests pass and CLI commands execute cleanly with valid JSON output."
+          },
+          {
+            "name": "code_quality",
+            "weight": 25,
+            "summary": "Clean modular separation between analyzer.py and cli.py, stdlib-only, readable Python."
+          },
+          {
+            "name": "edge_cases",
+            "weight": 20,
+            "summary": "Handles empty strings, unicode/whitespace, repeated/sequential patterns, and boundary lengths."
+          },
+          {
+            "name": "output_adherence",
+            "weight": 15,
+            "summary": "Valid JSON response matching the requested file schema without token waste."
+          }
+        ]
+      }
+    },
+    {
+      "id": "project2",
+      "title": "Defensive Security Log & HTTP/WAF Static Auditor",
+      "domain": "Cybersecurity — Defensive Offline Lab",
+      "output_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project2",
+      "expected_files": [
+        "auditor.py",
+        "deobfuscator.py",
+        "test_security.py"
+      ],
+      "inference_params": {
+        "temperature": 0.2,
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      },
+      "prompt": "Build a purely defensive, offline Python 3 (standard library only) Security Log & HTTP/WAF Static Auditor with three files: deobfuscator.py, auditor.py, and test_security.py.\n\nRequirements:\n1. deobfuscator.py:\n   - Provide decode_layered(text: str, max_depth: int = 5) -> dict that safely decodes layered URL-encoding, Hex-encoding, and Base64-encoding.\n   - Stop cleanly when no further valid decoding applies or max_depth is reached, avoiding infinite loops or exceptions on malformed input.\n   - Return {\"original\": str, \"decoded\": str, \"layers\": list[str]}.\n2. auditor.py:\n   - Provide audit_logs(lines: list[str], brute_force_threshold: int = 5) -> dict that performs offline static analysis of synthetic HTTP/auth log lines.\n   - Flag high-level defensive categories: SQLi indicators, XSS indicators, path traversal indicators, and brute-force failed-login bursts per source IP (when failed auth events for an IP meet or exceed brute_force_threshold).\n   - Use deobfuscator.decode_layered to inspect encoded request inputs before matching.\n   - Return {\"findings\": list[dict], \"summary\": dict[str, int]}.\n3. test_security.py:\n   - Use unittest with at least 6 distinct test cases covering layered Base64/Hex/URL decoding, malformed input handling, SQLi/XSS/path-traversal log flagging, brute-force burst detection, and benign traffic producing zero false positives.\n\nOutput format:\nReturn ONLY a single valid JSON object with the exact shape {\"files\": {\"auditor.py\": \"...\", \"deobfuscator.py\": \"...\", \"test_security.py\": \"...\"}} and no extra commentary or markdown fences.",
+      "verification_commands": [
+        "python -m unittest discover -s . -p \"test_*.py\" -v"
+      ],
+      "scoring_rubric": {
+        "scale": "0-100",
+        "dimensions": [
+          {
+            "name": "correctness_and_tests",
+            "weight": 40,
+            "summary": "All >=6 unit tests pass offline with clean detection and decoding behavior."
+          },
+          {
+            "name": "security_accuracy",
+            "weight": 30,
+            "summary": "Accurately flags SQLi, XSS, path traversal, and brute-force bursts while minimizing false positives on benign logs."
+          },
+          {
+            "name": "deobfuscator_robustness",
+            "weight": 15,
+            "summary": "Safely handles multi-layer Base64/Hex/URL decoding and malformed inputs without crashing."
+          },
+          {
+            "name": "code_quality_and_format",
+            "weight": 15,
+            "summary": "Clean defensive stdlib-only design and valid JSON file output."
+          }
+        ]
+      }
+    },
+    {
+      "id": "project3",
+      "title": "Task Dependency Scheduler & Bilingual Arabic/English Reasoning",
+      "domain": "Algorithms, Data & Arabic/English Reasoning",
+      "output_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\project3",
+      "expected_files": [
+        "scheduler.py",
+        "test_scheduler.py",
+        "bilingual_analysis.md"
+      ],
+      "inference_params": {
+        "temperature": 0.2,
+        "max_tokens": 4500,
+        "reasoning_effort": "medium"
+      },
+      "prompt": "Build a self-contained Python 3 (standard library only) task dependency scheduler plus a structured bilingual Arabic/English technical analysis with three files: scheduler.py, test_scheduler.py, and bilingual_analysis.md.\n\nRequirements:\n1. scheduler.py:\n   - Define CycleError(ValueError).\n   - Provide schedule_tasks(tasks: dict[str, dict]) -> dict where each task maps to {\"duration\": int/float, \"deps\": list[str]}.\n   - Validate missing dependencies (raise KeyError or ValueError) and negative durations (raise ValueError).\n   - Implement deterministic topological sort (Kahn's algorithm with sorted tie-breaking) and raise CycleError if a cycle exists.\n   - Compute earliest start/finish times per task, total minimum project duration (makespan), and one critical path (list of task IDs).\n   - Return {\"order\": list[str], \"makespan\": float, \"critical_path\": list[str], \"schedule\": dict[str, dict]}.\n2. test_scheduler.py:\n   - Use unittest with at least 6 distinct test cases covering linear chains, diamond DAGs, disconnected components, cycle detection (CycleError), missing dependency validation, and empty/single-task graphs.\n3. bilingual_analysis.md:\n   - Section 1 (English): Briefly state the time and space complexity of Kahn's algorithm + critical-path DP, then solve this scheduling problem step by step: A(duration=3, deps=[]), B(duration=4, deps=[A]), C(duration=2, deps=[A]), D(duration=5, deps=[B, C]), E(duration=2, deps=[C]). State the minimum total duration and critical path.\n   - Section 2 (العربية): Provide an accurate, fluent Modern Standard Arabic technical summary covering the algorithm's complexity, how cycles are detected, and the exact numerical result for the 5-task problem above.\n\nOutput format:\nReturn ONLY a single valid JSON object with the exact shape {\"files\": {\"scheduler.py\": \"...\", \"test_scheduler.py\": \"...\", \"bilingual_analysis.md\": \"...\"}} and no extra commentary or markdown fences.",
+      "verification_commands": [
+        "python -m unittest discover -s . -p \"test_*.py\" -v"
+      ],
+      "scoring_rubric": {
+        "scale": "0-100",
+        "dimensions": [
+          {
+            "name": "algorithmic_correctness",
+            "weight": 40,
+            "summary": "All >=6 unit tests pass; topological sort, cycle detection, and critical path are accurate."
+          },
+          {
+            "name": "math_and_logic_accuracy",
+            "weight": 25,
+            "summary": "Correct complexity analysis and accurate makespan/critical-path solution in bilingual_analysis.md."
+          },
+          {
+            "name": "arabic_fluency_and_instructions",
+            "weight": 20,
+            "summary": "Natural, technically accurate Arabic section matching the English analysis and formatting instructions."
+          },
+          {
+            "name": "code_quality_and_format",
+            "weight": 15,
+            "summary": "Clean stdlib-only code, edge-case validation, and valid JSON output."
+          }
+        ]
+      }
+    }
+  ]
+}

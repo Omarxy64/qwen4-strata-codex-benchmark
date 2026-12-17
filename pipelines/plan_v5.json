@@ -1,0 +1,75 @@
+{
+  "benchmark_name": "codex_v5 — Optimized Real Codex CLI 3-Phase Full-Stack Project (SecNote)",
+  "model": "qwen4-35b-a3b-compact",
+  "project_id": "secnote_app",
+  "project_title": "SecNote — Offline Cybersecurity Lab Manager & Payload Auditor",
+  "project_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v5\\secnote_app",
+  "logs_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v5\\logs",
+  "metrics_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v5\\metrics_v5.json",
+  "execution_method": "codex.cmd exec - (prompt piped via stdin; 660-720s timeout per phase)",
+  "phases": [
+    {
+      "phase": 1,
+      "id": "phase1_core_db",
+      "title": "Core SQLite DB & Flexible Defensive Payload/Log Analyzer",
+      "timeout_sec": 660,
+      "expected_files": [
+        "PROGRESS.md",
+        "db.py",
+        "indicators.py",
+        "analyzer.py",
+        "test_core.py"
+      ],
+      "prompt": "Build Phase 1 of SecNote (Offline Cybersecurity Lab Manager & Payload Auditor) in the current working directory using Python 3 standard library only.\n\nWorkflow rules (important for speed & reliability on Windows):\n- NEVER run bash heredocs (`cat << 'EOF'` or `apply_patch << 'EOF'`) in PowerShell. Write complete files cleanly in one step per file using Python (`python -c \"from pathlib import Path; ...\"` with UTF-8 encoding) or PowerShell single-quoted here-strings with `-Encoding UTF8`.\n- Use simple Python 3.10+ built-in types (`dict`, `list`, `str | None`), never nested `typing.Dict[str, Dict[str, Any]]`.\n- Keep each file concise (under ~200 lines).\n- Batch verification into ONE command: `python -m py_compile db.py indicators.py analyzer.py test_core.py; python -m unittest test_core.py -v`.\n\nFiles to create:\n1. `PROGRESS.md` (under 40 lines): concise plan & phase checklist (`[ ]` Phases 1–3).\n2. `db.py`: SQLite storage (`sqlite3`, parameterized queries ONLY — zero SQL string interpolation) with `FindingsDB(db_path: str = 'secnote.db')` supporting `init_db()`, `add_finding(title, severity, target, evidence, tags=None, status='open') -> dict`, `list_findings(severity=None, status=None) -> list[dict]`, `get_finding(finding_id: int) -> dict | None`, `update_status(finding_id: int, status: str) -> bool`, `delete_finding(finding_id: int) -> bool`.\n3. `indicators.py`: compact defensive regex catalog (`INDICATORS`) for `sqli`, `xss`, and `traversal` (3–5 tight patterns per category; `traversal` must NOT match benign version ranges like `v1..v2`).\n4. `analyzer.py`: purely defensive offline analyzer with:\n   - `decode_layered(text: str, max_depth: int = 5) -> dict` returning `{\"original\": str, \"decoded\": str, \"layers\": list[str]}` safely peeling URL (`unquote_plus`), Base64 (`validate=True`), and Hex layers without crashing on malformed input.\n   - `analyze_logs(lines: list[str], brute_force_threshold: int = 5) -> dict` returning `{\"findings\": list[dict], \"summary\": dict}`.\n   - MUST accept BOTH full log lines with leading IP/timestamp (e.g., `10.0.0.5 POST /auth/login 401 failed_login`) AND raw HTTP request/query lines WITHOUT a leading IP (e.g., `GET /search?q=1' UNION SELECT * FROM users--` or encoded query values).\n   - Must produce ZERO false positives on benign traffic such as `192.168.1.5 POST /auth/login 200 OK` and `GET /compare/v1..v2 HTTP/1.1`.\n5. `test_core.py`: `unittest` suite (>=8 tests) covering SQLite CRUD (using `:memory:` or temp file), layered URL+Base64+URL decoding, malformed encoding, raw SQLi without IP, XSS, path traversal, brute-force burst detection, and 0 false positives on `POST /auth/login 200 OK` and `GET /compare/v1..v2`.\n\nCreate all files, run the single batched `py_compile` + `unittest` command, fix any failure, update `PROGRESS.md` marking Phase 1 `[x]`, and finish with a brief summary."
+    },
+    {
+      "phase": 2,
+      "id": "phase2_api_ui",
+      "title": "Localhost REST API Server & Dark-Mode Offline Web UI",
+      "timeout_sec": 660,
+      "expected_files": [
+        "server.py",
+        "static/index.html",
+        "test_api.py"
+      ],
+      "prompt": "Build Phase 2 of SecNote in the current working directory (read `PROGRESS.md` and function signatures of `db.py` and `analyzer.py` first — do not print entire files unnecessarily).\n\nWorkflow rules:\n- NEVER use bash heredocs in PowerShell. Write each file cleanly in one step using UTF-8 (no BOM).\n- Use simple Python 3.10+ types (`dict`, `list`). Keep files concise.\n- Batch verification into ONE command: `python -m py_compile server.py test_api.py; python -m unittest discover -s . -p \"test_*.py\" -v`.\n\nFiles to create:\n1. `server.py`: Python stdlib `http.server` (`ThreadingHTTPServer`) bound strictly to `127.0.0.1` (default port `8765`, configurable via `create_server(host='127.0.0.1', port=8765, db_path='secnote.db')`) serving:\n   - `GET /` -> `static/index.html` (`text/html; charset=utf-8`)\n   - `GET /api/findings` -> JSON `{\"findings\": [...]}` (optional `?severity=` / `?status=` filters)\n   - `POST /api/findings` -> creates a finding via `FindingsDB.add_finding`, returns HTTP 201 JSON\n   - `POST /api/analyze` -> accepts `{\"lines\": [...]}` (or `{\"text\": \"...\"}`), runs `analyzer.analyze_logs`, returns HTTP 200 JSON\n   - `GET /api/export` -> returns `{\"markdown\": \"...\"}` rendering all findings as clean Markdown notes with YAML frontmatter\n   - Proper 400/404 JSON error responses and clean `if __name__ == '__main__':` entrypoint.\n2. `static/index.html`: self-contained dark-mode offline HTML+CSS+JS UI (zero external CDNs) allowing users to paste log lines to `/api/analyze`, add a finding to `/api/findings`, list findings, and preview `/api/export`. MUST prevent DOM XSS by escaping all dynamic text (`textContent` or HTML-escape helper — never raw `innerHTML` with untrusted values).\n3. `test_api.py`: live HTTP integration tests (`unittest` + `urllib.request`) starting `create_server('127.0.0.1', 0, db_path=...)` in a daemon thread (using ephemeral port `0`), testing `GET /`, `POST /api/findings` + `GET /api/findings`, `POST /api/analyze` (SQLi without IP + benign `v1..v2` = 0 findings), and `GET /api/export`, shutting down the server cleanly in `tearDown`.\n\nCreate all files, run the single batched `py_compile` + `unittest discover` command, fix any failure, update `PROGRESS.md` marking Phase 2 `[x]`, and finish concisely."
+    },
+    {
+      "phase": 3,
+      "id": "phase3_cli_docs",
+      "title": "Obsidian Markdown CLI Exporter & Bilingual English/Arabic README",
+      "timeout_sec": 660,
+      "expected_files": [
+        "cli.py",
+        "test_cli.py",
+        "README.md"
+      ],
+      "prompt": "Build Phase 3 (final phase) of SecNote in the current working directory (read `PROGRESS.md` first).\n\nWorkflow rules:\n- NEVER use bash heredocs in PowerShell. Write `README.md` via Python `Path('README.md').write_text(..., encoding='utf-8')` so Arabic UTF-8 is 100% preserved without PowerShell encoding corruption.\n- Batch verification into ONE command at the end.\n\nFiles to create:\n1. `cli.py`: Python stdlib `argparse` CLI (`--db` default `secnote.db`) with subcommands:\n   - `add --title ... --severity low|medium|high|critical --target ... --evidence ... [--tags a,b]`\n   - `list [--severity ...] [--json]`\n   - `analyze --text ...` or `--file ...` (prints JSON summary & findings from `analyzer.analyze_logs`)\n   - `export --out <dir>` (writes one `.md` file per finding into `<dir>` with clean Obsidian YAML frontmatter: `title`, `severity`, `target`, `status`, `tags`, `created_at`, plus Evidence section; prints count of exported notes).\n2. `test_cli.py`: `unittest` suite (>=4 tests) testing `cli.py` `add`, `list --json`, `analyze`, and `export --out <tempdir>` verifying `.md` files with YAML frontmatter are created.\n3. `README.md`: concise, clear bilingual guide:\n   - Section 1 (English): Overview, architecture map, CLI & server quickstart commands, and security notes.\n   - Section 2 (العربية — الدليل العربي): Clean, fluent Modern Standard Arabic summary covering project purpose, components, and how to run the server, CLI, and tests. STRICT RULE: ZERO Chinese/CJK characters and ZERO Latin letters mixed inside Arabic words. After writing `README.md`, run a quick Python check verifying no CJK characters (`\\u4e00-\\u9fff`) exist in `README.md`.\n\nRun `python -m py_compile db.py indicators.py analyzer.py server.py cli.py test_core.py test_api.py test_cli.py; python -m unittest discover -s . -p \"test_*.py\" -v`, update `PROGRESS.md` marking Phase 3 `[x]`, and finish concisely."
+    }
+  ],
+  "verification_rubric": {
+    "scale": "0-10",
+    "dimensions": [
+      {
+        "name": "automated_tests_and_cli",
+        "weight": 35,
+        "summary": "All unittest suites (core, live HTTP API, CLI) pass with 0 hand-edits; CLI export creates valid Obsidian Markdown with YAML frontmatter."
+      },
+      {
+        "name": "live_api_and_security_probes",
+        "weight": 30,
+        "summary": "Live server binds 127.0.0.1, serves UI + REST endpoints, flags raw SQLi without IP & layered URL+Base64, 0 false positives on 200 OK login & v1..v2, uses parameterized SQLite and XSS-safe HTML rendering."
+      },
+      {
+        "name": "phased_codex_efficiency",
+        "weight": 20,
+        "summary": "Each phase completes with rc=0 (no timeouts), low turn count (<20 turns/phase), 0 truncations, improved tok/s from --vram-reserve 768."
+      },
+      {
+        "name": "bilingual_docs_and_code_quality",
+        "weight": 15,
+        "summary": "Clean modular Python 3.10+ code and README.md with fluent Arabic, 0 CJK/mixed-script leakage."
+      }
+    ]
+  }
+}

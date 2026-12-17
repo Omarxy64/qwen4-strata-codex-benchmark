@@ -1,0 +1,220 @@
+{
+  "benchmark_name": "codex_v5 — Optimized Real Codex CLI 3-Phase Full-Stack Project (SecNote)",
+  "model": "qwen4-35b-a3b-compact",
+  "project_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v5\\secnote_app",
+  "applied_configs": {
+    "strata_profile": "<USER_HOME>\\AppData\\Local\\Strata\\launch\\qwen4-codex-64k.json (backup: .bak-codex-v5; added --vram-reserve 768, reasoning_budget_tokens=2048, codex_compaction_cache=true, sampling={temperature:0.3, top_p:0.9, top_k:20, presence_penalty:0.4})",
+    "codex_config": "<USER_HOME>\\.codex\\config.toml (backup: .bak-codex-v5; sandbox_mode=workspace-write + [windows] sandbox=unelevated, model_reasoning_effort=low, model_reasoning_summary=concise, model_auto_compact_token_limit=36000; verified with codex --strict-config doctor)",
+    "agents_md": "<USER_HOME>\\.codex\\AGENTS.md (backup: .bak-codex-v5; added Rule 8: Windows PowerShell no-heredoc UTF-8 writes, batched py_compile+unittest, max 2 self-fix attempts, zero CJK/mixed-script)"
+  },
+  "strata_engine_vram_info": {
+    "gpu_expert_pct": null,
+    "engine_log_highlights": [
+      "MTP: weights 203.4 MiB (fp32), experts 254 MiB, scratch + KV 189 MiB, load 0.7 s",
+      "q4lite elastic: KV grows to 14592 cells (0 chunks from free card memory, 20 taken from the experts)",
+      "q4lite elastic: KV grows to 21846 cells (0 chunks from free card memory, 20 taken from the experts)",
+      "q4lite elastic: KV grows to 29129 cells (0 chunks from free card memory, 20 taken from the experts)",
+      "q4lite elastic: KV grows to 36411 cells (0 chunks from free card memory, 20 taken from the experts)",
+      "[strata] 2026-12-13 14:16:54 engine started: <USER_HOME>\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.77-windows-x86_64-cuda-cuda13\\strata-q4-lite.exe --serve --model D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Compact.strata --ple-gguf D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q4.gguf --max-ctx 65536 --kv q4_0 --vram-reserve 768 --mtp D:\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-MTP.strata --spec 2 --ram-reserve-mib 3202",
+      "strata-q4-lite: note: VRAM reserve 1000 -> 1169 MiB for the MTP drafter (prefill chunk 256, context 65536, 1 slot)",
+      "q4lite: mixers state arena 272.6 MiB for 1 slot(s)",
+      "q4lite tier: 3184 of 8189 MiB of experts on the card (35.7 % of the experts), the rest in pinned RAM; floor 1169 MiB, 7.5 s",
+      "experts: 3655 in VRAM (3.11 GiB), 6585 in pinned host memory (4.89 GiB), ranked by STRP profile; card free before 4.25 GiB (elastic)",
+      "kv: 0.08 of 0.35 GiB mapped under 20 pools (virtual, grows with the context)",
+      "tier: 1592 of 4095 chunks of experts on the card (35.7 % of the experts), 0 chunks given to the KV, 0 taken back",
+      "q4lite: trunk 2.11 GiB, experts 8.00 GiB, 40 layers, load 1.7 s, packed S8 copies 0.00 GiB, embed_tokens on the host",
+      "PLE table: stays on the drive (10.7 GiB needs more than the 7.3 GiB of the RAM budget left after the experts)",
+      "MTP: weights 203.4 MiB (fp32), experts 254 MiB, scratch + KV 189 MiB, load 0.7 s"
+    ]
+  },
+  "started_at_utc": "2026-12-13T11:18:04.266503+00:00",
+  "finished_at_utc": "2026-12-13T11:51:05.076515+00:00",
+  "total_wall_sec": 1980.767,
+  "gpu_initial": {
+    "timestamp": "2026-12-13T11:18:04.312809+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_used_mb": 7010,
+    "vram_total_mb": 8188,
+    "gpu_util_pct": 37,
+    "power_draw_w": 2.18,
+    "temp_c": 33.97
+  },
+  "gpu_final": {
+    "timestamp": "2026-12-13T11:51:05.076496+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_used_mb": 7091,
+    "vram_total_mb": 8188,
+    "gpu_util_pct": 100,
+    "power_draw_w": 41.13,
+    "temp_c": 55.91
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "id": "phase1_core_db",
+      "title": "Core SQLite DB & Flexible Defensive Payload/Log Analyzer",
+      "timeout_sec": 660,
+      "log_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v5\\logs\\phase1.log",
+      "wall_time_sec": 660.157,
+      "exit_code": -1,
+      "timed_out": true,
+      "codex_tokens_used": null,
+      "tool_turns": 4,
+      "strata_stats": {
+        "turns": 4,
+        "total_generated_tokens": 8057,
+        "total_generation_sec": 639.0,
+        "avg_tokens_per_sec": 29.9,
+        "min_tokens_per_sec": 26.5,
+        "max_tokens_per_sec": 33.6,
+        "budgets_observed": [
+          2048
+        ],
+        "budget_hits": 3,
+        "length_truncations": 0
+      },
+      "expected_files": [
+        "PROGRESS.md",
+        "db.py",
+        "indicators.py",
+        "analyzer.py",
+        "test_core.py"
+      ],
+      "files_present_after_phase": [
+        "db.py",
+        "indicators.py",
+        "PROGRESS.md"
+      ],
+      "gpu_before": {
+        "timestamp": "2026-12-13T11:18:04.360023+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 7010,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 37,
+        "power_draw_w": 2.18,
+        "temp_c": 33.97
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T11:29:04.553386+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 7090,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 91,
+        "power_draw_w": 43.15,
+        "temp_c": 54.4
+      }
+    },
+    {
+      "phase": 2,
+      "id": "phase2_api_ui",
+      "title": "Localhost REST API Server & Dark-Mode Offline Web UI",
+      "timeout_sec": 660,
+      "log_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v5\\logs\\phase2.log",
+      "wall_time_sec": 660.173,
+      "exit_code": -1,
+      "timed_out": true,
+      "codex_tokens_used": null,
+      "tool_turns": 11,
+      "strata_stats": {
+        "turns": 11,
+        "total_generated_tokens": 10792,
+        "total_generation_sec": 601.0,
+        "avg_tokens_per_sec": 30.92,
+        "min_tokens_per_sec": 27.0,
+        "max_tokens_per_sec": 36.3,
+        "budgets_observed": [
+          2048
+        ],
+        "budget_hits": 1,
+        "length_truncations": 0
+      },
+      "expected_files": [
+        "server.py",
+        "static/index.html",
+        "test_api.py"
+      ],
+      "files_present_after_phase": [
+        "analyzer.py",
+        "db.py",
+        "indicators.py",
+        "PROGRESS.md",
+        "server.py",
+        "static\\index.html"
+      ],
+      "gpu_before": {
+        "timestamp": "2026-12-13T11:29:04.599711+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 7090,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 91,
+        "power_draw_w": 43.15,
+        "temp_c": 54.4
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T11:40:04.817989+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 7088,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 100,
+        "power_draw_w": 41.31,
+        "temp_c": 54.22
+      }
+    },
+    {
+      "phase": 3,
+      "id": "phase3_cli_docs",
+      "title": "Obsidian Markdown CLI Exporter & Bilingual English/Arabic README",
+      "timeout_sec": 660,
+      "log_file": "<USER_HOME>\\.gemini\\antigravity\\scratch\\qwen4-benchmark\\codex_v5\\logs\\phase3.log",
+      "wall_time_sec": 660.13,
+      "exit_code": -1,
+      "timed_out": true,
+      "codex_tokens_used": null,
+      "tool_turns": 5,
+      "strata_stats": {
+        "turns": 5,
+        "total_generated_tokens": 10615,
+        "total_generation_sec": 654.0,
+        "avg_tokens_per_sec": 28.1,
+        "min_tokens_per_sec": 25.0,
+        "max_tokens_per_sec": 31.4,
+        "budgets_observed": [
+          2048
+        ],
+        "budget_hits": 2,
+        "length_truncations": 0
+      },
+      "expected_files": [
+        "cli.py",
+        "test_cli.py",
+        "README.md"
+      ],
+      "files_present_after_phase": [
+        "analyzer.py",
+        "db.py",
+        "indicators.py",
+        "PROGRESS.md",
+        "server.py",
+        "static\\index.html"
+      ],
+      "gpu_before": {
+        "timestamp": "2026-12-13T11:40:04.864351+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 7088,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 100,
+        "power_draw_w": 41.31,
+        "temp_c": 54.22
+      },
+      "gpu_after": {
+        "timestamp": "2026-12-13T11:51:05.030412+00:00",
+        "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "vram_used_mb": 7091,
+        "vram_total_mb": 8188,
+        "gpu_util_pct": 100,
+        "power_draw_w": 41.13,
+        "temp_c": 55.91
+      }
+    }
+  ]
+}
